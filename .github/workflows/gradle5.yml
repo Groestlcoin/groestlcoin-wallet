@@ -12,11 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Set up JDK
+      - name: Set up JDK for Android SDK
         uses: actions/setup-java@v6
         with:
           distribution: temurin
-          java-version: '11'
+          java-version: '17'
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
@@ -26,6 +26,12 @@ jobs:
           sdkmanager --install "build-tools;35.0.0" "platform-tools" "platforms;android-34" "ndk;23.1.7779620" "cmake;3.10.2.4988404"
           ln -sf "${ANDROID_HOME}/build-tools/35.0.0/d8" "${ANDROID_HOME}/build-tools/35.0.0/dx"
           ln -sf "${ANDROID_HOME}/build-tools/35.0.0/lib/d8.jar" "${ANDROID_HOME}/build-tools/35.0.0/lib/dx.jar"
+
+      - name: Set up JDK 11 for Gradle
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '11'
 
       - name: Install Gradle 5.6.4
         run: |
