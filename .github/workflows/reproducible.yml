@@ -1,0 +1,77 @@
+name: Reproducible build
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    name: Reproducible build (buildah)
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android build-tools
+        run: sdkmanager --install "build-tools;35.0.0"
+
+      - name: Install buildah
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends buildah
+
+      - name: Build APKs using build.Containerfile
+        run: |
+          mkdir -p build
+          sudo buildah build --cap-add sys_admin --device /dev/fuse --file build.Containerfile --output build/ .
+          sha256sum build/*.apk
+
+      - name: Decode signing keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            node -e "require('fs').writeFileSync(process.argv[1], Buffer.from(process.env.KEYSTORE_BASE64, 'base64'), {mode: 0o600})" "$RUNNER_TEMP/release.keystore"
+          fi
+
+      - name: Sign APKs
+        shell: bash
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -f "$RUNNER_TEMP/release.keystore" ]; then
+            apksigner="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/build-tools/35.0.0/apksigner"
+            for apk in build/*-unsigned.apk; do
+              out="${apk%-unsigned.apk}.apk"
+              "$apksigner" sign --ks "$RUNNER_TEMP/release.keystore" \
+                --ks-pass env:KEYSTORE_PASSWORD \
+                --key-pass env:KEY_PASSWORD \
+                --ks-key-alias "$KEY_ALIAS" \
+                --out "$out" "$apk"
+              "$apksigner" verify --verbose --print-certs "$out"
+            done
+            rm -f build/*-unsigned.apk
+          fi
+
+      - name: Remove signing keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Upload APKs
+        uses: actions/upload-artifact@v7
+        with:
+          name: groestlcoin-wallet-reproducible
+          path: build/*.apk

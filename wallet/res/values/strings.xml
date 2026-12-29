@@ -249,7 +249,9 @@
     <string name="preferences_precision_labels_8">GRS, 8 decimal places</string>
     <string name="preferences_precision_labels_6">GRS, 6 decimal places</string>
     <string name="preferences_precision_labels_4">GRS, 4 decimal places</string>
+    <string name="preferences_precision_labels_4_3">mGRS, 4 decimal places</string>
     <string name="preferences_precision_labels_2_3">mGRS, 2 decimal places</string>
+    <string name="preferences_precision_labels_2_6">µGRS, 2 decimal places</string>
     <string name="preferences_precision_labels_0_6">µGRS, no decimal places</string>
     <string name="preferences_precision_labels_0_8">gro, no decimal places</string>
     <string name="preferences_own_name_title">Own name</string>

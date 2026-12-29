@@ -243,8 +243,11 @@
   <string name="preferences_precision_labels_8">GRS, 8 desimaalia</string>
   <string name="preferences_precision_labels_6">GRS, 6 desimaalia</string>
   <string name="preferences_precision_labels_4">GRS, 4 desimaalia</string>
+  <string name="preferences_precision_labels_4_3">mGRS, 4 desimaalia</string>
   <string name="preferences_precision_labels_2_3">mGRS, 2 desimaalia</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 desimaalia</string>
   <string name="preferences_precision_labels_0_6">µGRS, ei desimaalia</string>
+  <string name="preferences_precision_labels_0_8">gro, ei desimaalia</string>
   <string name="preferences_own_name_title">Oma nimi</string>
   <string name="preferences_own_name_summary">Nimesi tai yrityksesi nimi lisätään asiakkaille lähettämiisi maksupyyntöihin.</string>
   <string name="preferences_own_name_dialog_message">Pidä se lyhyenä.</string>

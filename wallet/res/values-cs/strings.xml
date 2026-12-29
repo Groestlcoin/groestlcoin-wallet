@@ -244,7 +244,9 @@
   <string name="preferences_precision_labels_8">GRS, 8 desetinných míst</string>
   <string name="preferences_precision_labels_6">GRS, 6 desetinných míst</string>
   <string name="preferences_precision_labels_4">GRS, 4 desetinná místa</string>
+  <string name="preferences_precision_labels_4_3">mGRS, 4 desetinná místa</string>
   <string name="preferences_precision_labels_2_3">mGRS, 2 desetinná místa</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 desetinná místa</string>
   <string name="preferences_precision_labels_0_6">µGRS, bez desetinných míst</string>
   <string name="preferences_precision_labels_0_8">gro, bez desetinných míst</string>
   <string name="preferences_own_name_title">Vlastní jméno</string>

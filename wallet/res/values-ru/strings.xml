@@ -238,8 +238,11 @@
   <string name="preferences_precision_labels_8">GRS, 8 десятичных разрядов</string>
   <string name="preferences_precision_labels_6">GRS, 6 десятичных разрядов</string>
   <string name="preferences_precision_labels_4">GRS, 4 десятичных разряда</string>
+  <string name="preferences_precision_labels_4_3">mGRS, 4 десятичных разряда</string>
   <string name="preferences_precision_labels_2_3">mGRS, 2 десятичных разряда</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 десятичных разряда</string>
   <string name="preferences_precision_labels_0_6">µGRS, без десятичных разрядов</string>
+  <string name="preferences_precision_labels_0_8">gro, без десятичных разрядов</string>
   <string name="preferences_own_name_title">Собственное название</string>
   <string name="preferences_own_name_summary">Ваше имя для добавления в запросы платежей. Желательно, покороче.</string>
   <string name="preferences_send_coins_autoclose_title">Автоматически закрывать диалог отправки монет</string>

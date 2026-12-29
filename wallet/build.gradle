@@ -1,6 +1,5 @@
 plugins {
     id 'com.android.application'
-    id 'androidsvgdrawable'
 }
 
 repositories {
@@ -13,7 +12,7 @@ configurations {
 }
 
 dependencies {
-    implementation 'androidx.annotation:annotation:1.8.2'
+    implementation 'androidx.annotation:annotation:1.9.1'
     implementation 'androidx.core:core:1.13.1'
     implementation 'androidx.activity:activity:1.9.3'
     implementation 'androidx.fragment:fragment:1.7.1'
@@ -27,7 +26,7 @@ dependencies {
     implementation "androidx.room:room-runtime:2.6.1"
     annotationProcessor "androidx.room:room-compiler:2.6.1"
     implementation 'com.github.groestlcoin:groestlcoinj-core:0.16.3.1'
-    implementation 'com.google.guava:guava:33.1.0-android'
+    implementation 'com.google.guava:guava:33.4.0-android'
     implementation 'com.google.zxing:core:3.5.3'
     //noinspection GradleDependency
     implementation 'com.squareup.okhttp3:okhttp:3.14.9'
@@ -39,9 +38,12 @@ dependencies {
     testImplementation 'junit:junit:4.13.2'
 }
 
-ext {
-    archivesBaseName = 'groestlcoin-wallet'
-}
+archivesBaseName = 'groestlcoin-wallet'
+
+def releaseKeystorePath = System.getenv('KEYSTORE_FILE')
+def releaseKeystoreFile = releaseKeystorePath ? file(releaseKeystorePath) : null
+def releaseSigningConfigured = releaseKeystoreFile != null && releaseKeystoreFile.isFile() &&
+        System.getenv('KEYSTORE_PASSWORD') && System.getenv('KEY_ALIAS') && System.getenv('KEY_PASSWORD')
 
 android {
     compileSdkVersion 'android-34'
@@ -64,6 +66,17 @@ android {
         }
     }
 
+    if (releaseSigningConfigured) {
+        signingConfigs {
+            release {
+                storeFile releaseKeystoreFile
+                storePassword System.getenv('KEYSTORE_PASSWORD')
+                keyAlias System.getenv('KEY_ALIAS')
+                keyPassword System.getenv('KEY_PASSWORD')
+            }
+        }
+    }
+
     buildTypes {
         all {
             minifyEnabled true
@@ -73,6 +86,11 @@ android {
         }
         debug {
             debuggable true
+        }
+        if (releaseSigningConfigured) {
+            release {
+                signingConfig signingConfigs.release
+            }
         }
     }
 
@@ -122,6 +140,7 @@ android {
         exclude 'META-INF/proguard/**'
         exclude 'META-INF/services/**' // ineffective, for some reason
         exclude 'META-INF/**/coroutines.pro'
+        exclude 'META-INF/androidx/annotation/annotation/LICENSE.txt'
         exclude 'DebugProbesKt.bin'
         exclude '**/*.proto'
         exclude 'kotlin/**'
@@ -134,22 +153,6 @@ android {
         exclude 'org/bitcoinj/crypto/cacerts'
         exclude 'org.groestlcoin.*.checkpoints.txt'
     }
-}
-
-task svgToPngMipmap(type: fr.avianey.androidsvgdrawable.gradle.SvgDrawableTask) {
-    from = files('graphics/mipmap')
-    to = file('res')
-    targetedDensities = ['hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']
-    outputFormat = 'PNG'
-    outputType = 'mipmap'
-}
-
-task svgToPngMipmapProd(type: fr.avianey.androidsvgdrawable.gradle.SvgDrawableTask) {
-    from = files('graphics-prod/mipmap')
-    to = file('res-prod')
-    targetedDensities = ['hdpi', 'xhdpi', 'xxhdpi', 'xxxhdpi']
-    outputFormat = 'PNG'
-    outputType = 'mipmap'
 }
 
 clean {

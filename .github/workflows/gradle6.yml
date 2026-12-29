@@ -1,0 +1,74 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Java 11, Gradle 6.9.4
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '11'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        run: |
+          sdkmanager --install "build-tools;35.0.0" "platform-tools" "platforms;android-34" "ndk;23.1.7779620" "cmake;3.10.2.4988404"
+          ln -sf "${ANDROID_HOME}/build-tools/35.0.0/d8" "${ANDROID_HOME}/build-tools/35.0.0/dx"
+          ln -sf "${ANDROID_HOME}/build-tools/35.0.0/lib/d8.jar" "${ANDROID_HOME}/build-tools/35.0.0/lib/dx.jar"
+
+      - name: Install Gradle 6.9.4
+        run: |
+          curl -fsSL -o /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-6.9.4-bin.zip"
+          echo "3e240228538de9f18772a574e99a0ba959e83d6ef351014381acd9631781389a  /tmp/gradle.zip" | sha256sum -c -
+          sudo unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-6.9.4/bin" >> "$GITHUB_PATH"
+
+      - name: Configure build for Gradle 6
+        run: |
+          sed -i -e 's|7\.4\.1|4.2.2|g' build.gradle
+          sed -i -e 's|guava:33\.4\.0-android|guava:31.1-android|g' wallet/build.gradle
+          echo "ndk.dir=${ANDROID_HOME}/ndk/23.1.7779620" > local.properties
+
+      - name: Decode signing keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            node -e "require('fs').writeFileSync(process.argv[1], Buffer.from(process.env.KEYSTORE_BASE64, 'base64'), {mode: 0o600})" "$RUNNER_TEMP/release.keystore"
+          fi
+
+      - name: Build with Gradle
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle clean build --stacktrace
+
+      - name: Remove signing keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: groestlcoin-wallet-gradle6-release-apks
+          path: wallet/build/outputs/apk/*/release/*.apk
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: groestlcoin-wallet-gradle6-release-apks

@@ -224,8 +224,11 @@
   <string name="preferences_precision_labels_8">GRS，小數 8 位</string>
   <string name="preferences_precision_labels_6">GRS，小數 6 位</string>
   <string name="preferences_precision_labels_4">GRS，小數 4 位</string>
+  <string name="preferences_precision_labels_4_3">mGRS，小數 4 位</string>
   <string name="preferences_precision_labels_2_3">mGRS，小數 2 位</string>
+  <string name="preferences_precision_labels_2_6">µGRS，小數 2 位</string>
   <string name="preferences_precision_labels_0_6">µGRS，沒有小數</string>
+  <string name="preferences_precision_labels_0_8">gro，沒有小數</string>
   <string name="preferences_own_name_title">本名</string>
   <string name="preferences_own_name_summary">你自己的名字，用來放到請款資料中。請盡量簡短。</string>
   <string name="preferences_send_coins_autoclose_title">自動關閉付款對話框</string>

@@ -242,8 +242,11 @@
   <string name="preferences_precision_labels_8">GRS, 8 decimaler</string>
   <string name="preferences_precision_labels_6">GRS, 6 decimaler</string>
   <string name="preferences_precision_labels_4">GRS, 4 decimaler</string>
+  <string name="preferences_precision_labels_4_3">mGRS, 4 decimaler</string>
   <string name="preferences_precision_labels_2_3">mGRS, 2 decimaler</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 decimaler</string>
   <string name="preferences_precision_labels_0_6">µGRS, uden decimaler</string>
+  <string name="preferences_precision_labels_0_8">gro, uden decimaler</string>
   <string name="preferences_own_name_title">Eget navn</string>
   <string name="preferences_own_name_summary">Dit navn eller din virksomheds navn. Føjes til betalingsanmodninger, som du sender til kunder.</string>
   <string name="preferences_own_name_dialog_message">Hold det kort.</string>

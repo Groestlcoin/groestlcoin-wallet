@@ -243,8 +243,11 @@
   <string name="preferences_precision_labels_8">GRS, 8 lle degol</string>
   <string name="preferences_precision_labels_6">GRS, 6 lle degol</string>
   <string name="preferences_precision_labels_4">GRS, 4 lle degol</string>
+  <string name="preferences_precision_labels_4_3">mGRS, 4 lle degol</string>
   <string name="preferences_precision_labels_2_3">mGRS, 2 lle degol</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 lle degol</string>
   <string name="preferences_precision_labels_0_6">µGRS, dim llefydd degol</string>
+  <string name="preferences_precision_labels_0_8">gro, dim llefydd degol</string>
   <string name="preferences_own_name_title">Enw dy hun</string>
   <string name="preferences_own_name_summary">Dy enw di neu dy gwmni, i\'w ychwanegu at geisiadau am daliadau gan gwsmeriaid.</string>
   <string name="preferences_own_name_dialog_message">Cadw hi\'n fyr.</string>

@@ -243,8 +243,11 @@
   <string name="preferences_precision_labels_8">GRS, 8 cifre decimali</string>
   <string name="preferences_precision_labels_6">µGRS, 6 cifre decimali</string>
   <string name="preferences_precision_labels_4">µGRS, 4 cifre decimali</string>
+  <string name="preferences_precision_labels_4_3">µGRS, 4 cifre decimali</string>
   <string name="preferences_precision_labels_2_3">µGRS, 2 cifre decimali</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 cifre decimali</string>
   <string name="preferences_precision_labels_0_6">µGRS, nessuna cifra decimale</string>
+  <string name="preferences_precision_labels_0_8">gro, nessuna cifra decimale</string>
   <string name="preferences_own_name_title">Nome</string>
   <string name="preferences_own_name_summary">Il tuo nome o il nome della tua azienda, da aggiungere alle richieste di pagamento che invii ai tuoi clienti.</string>
   <string name="preferences_own_name_dialog_message">Tienilo breve.</string>

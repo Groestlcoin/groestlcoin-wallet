@@ -9,9 +9,6 @@ buildscript {
         classpath 'com.android.tools.build:gradle:7.4.1'
         //noinspection GradleDependency
         classpath 'net.sf.proguard:proguard-gradle:6.2.2'
-        classpath('fr.avianey.androidsvgdrawable:gradle-plugin:3.1.1') {
-            exclude group: 'xerces'
-        }
     }
 }
 
@@ -23,5 +20,8 @@ allprojects {
     configurations.all {
         resolutionStrategy.force "androidx.arch.core:core-runtime:2.1.0"
         resolutionStrategy.force "androidx.annotation:annotation-experimental:1.1.0"
+        // R8 from Android Gradle Plugin 7.4.1 cannot process error_prone_annotations 2.36.0
+        // (pulled in transitively by Guava 33.4.0). Pin to a compatible version.
+        resolutionStrategy.force "com.google.errorprone:error_prone_annotations:2.27.0"
     }
 }

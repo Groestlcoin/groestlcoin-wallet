@@ -6,17 +6,22 @@ This project contains several sub-projects:
 
  * __wallet__:
      The Android app itself. This is probably what you're searching for.
+ * __metadata__:
+     App description and promo material for the app stores.
  * __market__:
-     App description and promo material for the Google Play app store.
+     Additional Groestlcoin branding and testnet store assets.
 
 
 ### PREREQUISITES FOR BUILDING
 
-You'll need git, a Java 11 SDK and Gradle between 4.4 and 6.9.x for this. We'll assume Ubuntu 24.04 LTS (Noble Numbat)
-for the package installs, which comes with OpenJDK 11 and Gradle 4.4.1 out of the box.
+You'll need git, a Java 17 SDK and Gradle 7.6.6 for this. We'll assume Ubuntu 24.04 LTS (Noble Numbat)
+for the package installs.
 
     # first time only
-    sudo apt install git gradle openjdk-11-jdk
+    sudo apt install git openjdk-17-jdk
+
+Install Gradle 7.6.6 from https://docs.gradle.org/7.6.6/userguide/installation.html (or via SDKMAN),
+as the Gradle package shipped by Ubuntu is too old for the Android Gradle Plugin used here.
 
 Create a directory for the Android SDK (e.g. `android-sdk`) and point the `ANDROID_HOME` variable to it.
 
@@ -50,7 +55,21 @@ Alternatively, you can build using buildah:
 Access to FUSE and the SYS_ADMIN capability are needed for mounting disorderfs
 in order to sort the directory entries of the project folder.
 
-The unsigned APKs are written to the specified output directory.
+The unsigned APKs are written to the specified output directory. The reproducible-build
+GitHub workflow signs them with the release keystore when the signing secrets are configured.
+
+### SIGNING
+
+To sign the release APKs (mainnet `prod` and testnet `dev`) in GitHub Actions, configure
+these repository secrets:
+
+ * `KEYSTORE_BASE64`: base64-encoded release keystore (PKCS12 or JKS)
+ * `KEYSTORE_PASSWORD`: keystore password
+ * `KEY_ALIAS`: key alias
+ * `KEY_PASSWORD`: key password
+
+If these secrets are not available (for example for pull requests from forks), the workflows
+still build the APKs, but leave them unsigned.
 
 ### Stores
  * __Testnet__:

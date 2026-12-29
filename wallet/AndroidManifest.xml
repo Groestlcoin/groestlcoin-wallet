@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools"
     package="de.schildbach.wallet"
     android:installLocation="internalOnly"
-    android:versionCode="102002"
-    android:versionName="10.20">
+    android:versionCode="102602"
+    android:versionName="10.26">
 
     <!-- normal permissions -->
     <uses-permission android:name="android.permission.INTERNET" />

@@ -1,0 +1,68 @@
+name: CI
+
+on: [push, pull_request]
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    name: Java 17, Gradle 8.14.9
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Set up JDK
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v4
+
+      - name: Install Android SDK packages
+        run: sdkmanager --install "build-tools;35.0.0" "build-tools;36.0.0" "platform-tools" "platforms;android-34" "ndk;23.1.7779620" "cmake;3.22.1"
+
+      - name: Install Gradle 8.14.9
+        run: |
+          curl -fsSL -o /tmp/gradle.zip "https://services.gradle.org/distributions/gradle-8.14.9-bin.zip"
+          echo "a74b0d619ee5e00f660528209c00d653b176ff2bdd98f449573c5817c74cb8ff  /tmp/gradle.zip" | sha256sum -c -
+          sudo unzip -q /tmp/gradle.zip -d /opt
+          echo "/opt/gradle-8.14.9/bin" >> "$GITHUB_PATH"
+
+      - name: Configure build for Gradle 8 (AGP 8.13.2)
+        run: python3 .github/scripts/configure-modern-build.py 8.13.2
+
+      - name: Decode signing keystore
+        shell: bash
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ]; then
+            node -e "require('fs').writeFileSync(process.argv[1], Buffer.from(process.env.KEYSTORE_BASE64, 'base64'), {mode: 0o600})" "$RUNNER_TEMP/release.keystore"
+          fi
+
+      - name: Build with Gradle
+        env:
+          KEYSTORE_FILE: ${{ runner.temp }}/release.keystore
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: gradle clean build --stacktrace
+
+      - name: Remove signing keystore
+        if: always()
+        shell: bash
+        run: rm -f "$RUNNER_TEMP/release.keystore"
+
+      - name: Upload artifacts
+        uses: actions/upload-artifact@v7
+        with:
+          name: groestlcoin-wallet-gradle8-release-apks
+          path: wallet/build/outputs/apk/*/release/*.apk
+
+      - name: Download artifacts
+        uses: actions/download-artifact@v8
+        with:
+          name: groestlcoin-wallet-gradle8-release-apks

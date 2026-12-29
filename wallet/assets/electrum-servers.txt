@@ -1,2 +1,2 @@
-tls:electrum-test1.groestlcoin.org::5d4def5b9784dd1b2adaefe5666e335c6c5a4a7180c6ca79fbccdac8bee739e5
-tls:electrum-test2.groestlcoin.org::e4399b184a1500f2a5b81d30ed7546256771a981829929b057470d357716ff7e
+tls:electrum-test1.groestlcoin.org::a471714c68624f6587cb5853e1c5aeaa19559c640419563b058c5a9a49a76d3b
+tls:electrum-test2.groestlcoin.org::60459f568266efdf2c5a5a73c804ca903fd839f0d10c024536bde30fb155b8d9

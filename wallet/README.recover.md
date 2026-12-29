@@ -37,11 +37,7 @@ requiring your Ubuntu user password.
 
 On your PC, within your Linux shell, install the following Ubuntu packages:
 
-    sudo apt install openjdk-11-jdk android-tools-adb openssl git gradle
-
-On your Android device, go to Settings > Developer options and enable "USB debugging". On most
-recent devices you need to go to Settings > About first and tap on "Build number" multiple times
-until you see the "You are now a developer" message.
+    sudo apt install openjdk-11-jdk openssl git gradle
 
 
 ## LOCATING THE BACKUP FILES
@@ -90,8 +86,8 @@ Make sure everything is compiled and ready to go by using once:
 
 Now use wallet-tool to sync the wallet from your backup:
 
-    ./wallet-tool reset --wallet=/tmp/goestlcoin-wallet-decrypted-backup
-    ./wallet-tool sync --wallet=/tmp/goestlcoin-wallet-decrypted-backup --debuglog
+    tools/build/install/wallet-tool/bin/wallet-tool reset --wallet=/tmp/groestlcoin-wallet-decrypted-backup
+    tools/build/install/wallet-tool/bin/wallet-tool sync --wallet=/tmp/groestlcoin-wallet-decrypted-backup --debuglog
 
 The sync process will take anywhere from a few minutes to hours. Wallet-tool will return to the
 shell prompt if its finished syncing. Have a look at the wallet:
@@ -101,7 +97,7 @@ shell prompt if its finished syncing. Have a look at the wallet:
 Does the balance look right? You can see all transactions that ever touched your wallet. Now empty
 your entire wallet to the desired destination wallet if that's what you want:
 
-    tools/build/install/wallet-tool/bin/wallet-tool send --wallet=/tmp/goestlcoin-wallet-decrypted-backup --output=<receiving address of destination wallet>:ALL
+    tools/build/install/wallet-tool/bin/wallet-tool send --wallet=/tmp/groestlcoin-wallet-decrypted-backup --output=<receiving address of destination wallet>:ALL
 
 If your wallet was protected by a spending PIN, you need to supply that PIN using the `--password=<PIN>` option.
 
@@ -112,7 +108,7 @@ are confirmed, you're done and you can skip the next paragraph to EPILOGUE.
 
 You can also get a list of your private keys, e.g. to claim coins other than Groestlcoin which may sit on the same keys. To dump the private keys use:
 
-    tools/build/install/wallet-tool/bin/wallet-tool dump --wallet=/tmp/goestlcoin-wallet-decrypted-backup --dump-privkeys
+    tools/build/install/wallet-tool/bin/wallet-tool dump --wallet=/tmp/groestlcoin-wallet-decrypted-backup --dump-privkeys
 
 Again, if your wallet was protected by a spending PIN, you need to supply that PIN using the `--password=<PIN>` option.
 
@@ -122,14 +118,14 @@ Look for `priv WIF=<...>`, where `<...>` will be your private keys in wallet imp
 
 Have a deeper look at the backup file:
 
-    cat goestlcoin-wallet-decrypted-backup
+    cat groestlcoin-wallet-decrypted-backup
 
 You'll see each line contains a key in WIF (wallet import format), technically Base58. The
 datetime string after each key is the birthdate of that key which you can ignore for the purpose
 of this one-time recovery.
 
 You can import each individual key into a PC wallet like [Electrum-GRS](https://www.groestlcoin.org/groestlcoin-electrum-wallet/)
-or [Groestlcoin Core](https://www.groestlcoin.org/groestlcoin-core-wallet//).
+or [Groestlcoin Core](https://www.groestlcoin.org/groestlcoin-core-wallet/).
 
 As soon as you see your whole balance again, empty your entire wallet to the desired destination
 wallet. Please do not continue to use the imported wallet. Remember you just operated on

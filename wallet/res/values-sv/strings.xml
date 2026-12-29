@@ -225,8 +225,11 @@
   <string name="preferences_precision_labels_8">GRS, 8 decimaler</string>
   <string name="preferences_precision_labels_6">GRS, 6 decimaler</string>
   <string name="preferences_precision_labels_4">GRS, 4 decimaler</string>
+  <string name="preferences_precision_labels_4_3">mGRS, 4 decimaler</string>
   <string name="preferences_precision_labels_2_3">mGRS, 2 decimaler</string>
+  <string name="preferences_precision_labels_2_6">µGRS, 2 decimaler</string>
   <string name="preferences_precision_labels_0_6">µGRS, inga decimaler</string>
+  <string name="preferences_precision_labels_0_8">gro, inga decimaler</string>
   <string name="preferences_own_name_title">Ditt namn</string>
   <string name="preferences_own_name_summary">Skriv ditt namn för att användas vid betalningsmottagande. Gärna kort.</string>
   <string name="preferences_send_coins_autoclose_title">Stäng \"skicka groestlcoin\"-dialogen automatiskt.</string>
