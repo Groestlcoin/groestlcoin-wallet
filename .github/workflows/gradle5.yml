@@ -81,8 +81,3 @@ jobs:
         with:
           name: groestlcoin-wallet-gradle5-release-apks
           path: wallet/build/outputs/apk/*/release/*.apk
-
-      - name: Download artifacts
-        uses: actions/download-artifact@v8
-        with:
-          name: groestlcoin-wallet-gradle5-release-apks
